@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مركز الدراسة الصيفي 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#06080f;
+  --s1:#0d1117;
+  --s2:#141a26;
+  --s3:#1a2235;
+  --s4:#202840;
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.14);
+  --text:#eef2ff;
+  --muted:#5a6a8a;
+  --muted2:#8896b0;
+  --gold:#f5a623;
+  --gold2:#ffcc5c;
+  --green:#22c55e;
+  --red:#ef4444;
+  --phy:#00d4ff;  --phy-d:#0090b0;  --phy-bg:rgba(0,212,255,.07);
+  --eng:#a78bfa;  --eng-d:#7c52e8;  --eng-bg:rgba(167,139,250,.07);
+  --mat:#34d399;  --mat-d:#059669;  --mat-bg:rgba(52,211,153,.07);
+  --isl:#fbbf24;  --isl-d:#b45309;  --isl-bg:rgba(251,191,36,.07);
+  --bio:#f87171;  --bio-d:#b91c1c;  --bio-bg:rgba(248,113,113,.07);
+  --che:#fb923c;  --che-d:#c2410c;  --che-bg:rgba(251,146,60,.07);
+  --arb:#f472b6;  --arb-d:#be185d;  --arb-bg:rgba(244,114,182,.07);
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(0,212,255,.06),transparent),
+             radial-gradient(ellipse 60% 40% at 90% 80%,rgba(167,139,250,.05),transparent);
+}
+
+/* ─── PAGES ─── */
+.page{display:none;min-height:100vh;position:relative;z-index:1;}
+.page.active{display:block;animation:pgIn .3s ease;}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,8,15,.88);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:4px;padding:0 16px;
+  height:56px;overflow-x:auto;scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none;}
+.n-brand{
+  font-size:15px;font-weight:900;white-space:nowrap;
+  background:linear-gradient(135deg,var(--gold),#ff9f43);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  cursor:pointer;margin-left:12px;flex-shrink:0;
+}
+.n-sep{width:1px;height:26px;background:var(--border);flex-shrink:0;margin:0 2px;}
+.nb{
+  display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:8px;
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:all .15s;flex-shrink:0;
+}
+.nb:hover{background:var(--s2);color:var(--text);}
+.nb.on{background:var(--s3);color:var(--text);border-color:var(--border2);}
+.nb .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+
+/* ─── LAYOUT ─── */
+.wrap{max-width:1300px;margin:0 auto;padding:26px 18px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;}
+
+/* ─── CARD ─── */
+.card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+.card-sm{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;}
+
+/* ─── STAT ─── */
+.stat{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;transition:transform .18s,border-color .18s;}
+.stat:hover{transform:translateY(-3px);border-color:var(--border2);}
+.stat-n{font-size:30px;font-weight:900;line-height:1;}
+.stat-l{font-size:11px;color:var(--muted);margin-top:4px;}
+
+/* ─── PROG ─── */
+.pb{background:rgba(255,255,255,.05);border-radius:50px;height:6px;overflow:hidden;}
+.pf{height:100%;border-radius:50px;transition:width .7s cubic-bezier(.4,0,.2,1);}
+
+/* ─── SEC TITLE ─── */
+.stitle{font-size:16px;font-weight:900;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.stitle::after{content:'';flex:1;height:1px;background:linear-gradient(to left,transparent,var(--border));}
+
+/* ─── BTN ─── */
+.btn{padding:9px 18px;border-radius:9px;border:1px solid var(--border);background:var(--s3);
+  color:var(--text);font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .15s;}
+.btn:hover{background:var(--s4);border-color:var(--border2);}
+.btn-primary{background:var(--mat);border-color:var(--mat);color:#fff;}
+.btn-primary:hover{opacity:.88;}
+.btn-danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3);color:var(--red);}
+.back-btn{display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;}
+
+/* ─── LECTURE GRID ─── */
+.lec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin-top:14px;}
+.lb{
+  width:100%;aspect-ratio:1;border-radius:9px;border:1.5px solid var(--border);
+  background:var(--s1);font-size:11px;font-weight:700;color:var(--muted);
+  cursor:pointer;transition:all .12s;font-family:'Tajawal',sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.lb:hover{border-color:var(--border2);background:var(--s3);transform:scale(1.05);}
+.lb.on{color:#fff;transform:scale(1.02);}
+.lb.on.phy{background:var(--phy);border-color:var(--phy);box-shadow:0 0 10px rgba(0,212,255,.35);}
+.lb.on.eng{background:var(--eng);border-color:var(--eng);box-shadow:0 0 10px rgba(167,139,250,.35);}
+.lb.on.mat{background:var(--mat);border-color:var(--mat);box-shadow:0 0 10px rgba(52,211,153,.35);}
+.lb.on.isl{background:var(--isl);border-color:var(--isl);box-shadow:0 0 10px rgba(251,191,36,.35);}
+.lb.on.bio{background:var(--bio);border-color:var(--bio);box-shadow:0 0 10px rgba(248,113,113,.35);}
+.lb.on.che{background:var(--che);border-color:var(--che);box-shadow:0 0 10px rgba(251,146,60,.35);}
+.lb.on.arb{background:var(--arb);border-color:var(--arb);box-shadow:0 0 10px rgba(244,114,182,.35);}
+.lb.on::after{content:'✓';position:absolute;top:1px;right:3px;font-size:8px;opacity:.7;}
+
+/* ─── ACHIEVEMENT ─── */
+.ach{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;
+  border-radius:12px;border:1px solid var(--border);background:var(--s2);
+  transition:all .2s;
+}
+.ach.open{border-color:rgba(245,166,35,.35);background:rgba(245,166,35,.05);}
+.ach.lock{opacity:.4;filter:grayscale(.5);}
+.ach-ico{font-size:28px;flex-shrink:0;}
+.ach-nm{font-size:13px;font-weight:800;margin-bottom:2px;}
+.ach-ds{font-size:11px;color:var(--muted);}
+.ach-tag{margin-right:auto;flex-shrink:0;font-size:10px;font-weight:800;padding:3px 9px;border-radius:50px;}
+.ach-tag.open{background:rgba(245,166,35,.2);color:var(--gold);}
+.ach-tag.lock{background:var(--s3);color:var(--muted);}
+
+/* ─── CALENDAR ─── */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-dn{text-align:center;font-size:10px;color:var(--muted);padding:5px 0;font-weight:700;}
+.cal-d{
+  aspect-ratio:1;border-radius:8px;border:1px solid var(--border);background:var(--s1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;font-size:11px;font-weight:700;transition:all .13s;
+  position:relative;gap:2px;
+}
+.cal-d:hover{background:var(--s3);border-color:var(--border2);}
+.cal-d.today{border-color:var(--gold);color:var(--gold);}
+.cal-d.sel{border-color:var(--phy)!important;background:rgba(0,212,255,.1)!important;}
+.cal-d.studied{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3);}
+.cal-d.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none;}
+.cal-dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:28px;}
+.cal-dot{width:3px;height:3px;border-radius:50%;}
+
+/* ─── WEEK ROW ─── */
+.week-cell{
+  background:var(--s2);border:1px solid var(--border);border-radius:12px;
+  padding:14px 10px;text-align:center;
+}
+.week-slot{
+  display:inline-block;padding:4px 10px;border-radius:7px;
+  font-size:11px;font-weight:700;margin:2px;cursor:pointer;
+  transition:transform .12s;
+}
+.week-slot:hover{transform:scale(1.05);}
+
+/* ─── STREAK ─── */
+.streak-box{
+  background:linear-gradient(135deg,rgba(245,166,35,.12),rgba(255,204,92,.04));
+  border:1px solid rgba(245,166,35,.25);border-radius:var(--r);padding:22px;text-align:center;
+}
+.streak-n{font-size:52px;font-weight:900;color:var(--gold);line-height:1;}
+
+/* ─── TOAST ─── */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);
+  background:var(--s3);border:1px solid var(--border2);border-radius:12px;
+  padding:11px 22px;font-size:13px;font-weight:700;z-index:9999;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;
+}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ─── MODAL ─── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);
+  z-index:500;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.open{display:flex;animation:mIn .2s ease;}
+@keyframes mIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--s2);border:1px solid var(--border2);border-radius:20px;
+  padding:28px;max-width:480px;width:100%;position:relative;
+  animation:mSlide .25s ease;
+}
+@keyframes mSlide{from{transform:translateY(20px)}to{transform:translateY(0)}}
+.modal-close{
+  position:absolute;top:14px;left:14px;width:30px;height:30px;border-radius:50%;
+  border:1px solid var(--border);background:var(--s3);cursor:pointer;
+  color:var(--muted);font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.modal-close:hover{background:var(--s4);color:var(--text);}
+
+/* ─── CONFETTI ─── */
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;}
+
+/* ─── TIMER ─── */
+.timer-box{
+  background:var(--s1);border:2px solid var(--border2);border-radius:20px;
+  padding:24px;text-align:center;
+}
+.timer-display{font-size:56px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:2px;}
+.timer-btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+
+/* ─── NOTE ─── */
+.note-area{
+  width:100%;min-height:120px;background:var(--s1);border:1px solid var(--border);
+  border-radius:10px;padding:12px;color:var(--text);font-family:'Tajawal',sans-serif;
+  font-size:13px;resize:vertical;line-height:1.7;
+}
+.note-area:focus{outline:none;border-color:var(--border2);}
+
+/* ─── TABS ─── */
+.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.tab{padding:7px 16px;border-radius:8px;border:1px solid var(--border);background:var(--s2);
+  color:var(--muted);font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .15s;}
+.tab:hover{color:var(--text);}
+.tab.on{background:var(--s3);color:var(--text);border-color:var(--border2);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .g2,.g3{grid-template-columns:1fr 1fr;}
+  .g4{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+  .g7{grid-template-columns:repeat(4,1fr);}
+  .timer-display{font-size:42px;}
+}
+
+/* ─── SCROLL ─── */
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--s4);border-radius:50px;}
+
+/* ─── CHECKLIST ─── */
+.chk-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
+  border-radius:10px;border:1px solid var(--border);background:var(--s1);
+  cursor:pointer;transition:border-color .15s;margin-bottom:6px;
+}
+.chk-item:hover{border-color:var(--border2);}
+.chk-item input{width:15px;height:15px;cursor:pointer;flex-shrink:0;}
+
+/* ─── QUOTE ─── */
+.quote-box{
+  background:linear-gradient(135deg,var(--s2),var(--s3));
+  border:1px solid var(--border);border-radius:var(--r);padding:20px;
+  border-right:3px solid var(--gold);
+}
+
+/* ─── RING CHART ─── */
+.ring-wrap{display:flex;align-items:center;justify-content:center;position:relative;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-label{position:absolute;text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="n-brand" onclick="go('home')">📚 StudyPro</div>
+  <div class="n-sep"></div>
+  <button class="nb on" id="n-home"    onclick="go('home')">🏠 الرئيسية</button>
+  <button class="nb"    id="n-schedule" onclick="go('schedule')">🗓️ الجدول</button>
+  <button class="nb"    id="n-calendar" onclick="go('calendar')">📅 الرزنامة</button>
+  <button class="nb"    id="n-achieve"  onclick="go('achieve')">🏆 الإنجازات</button>
+  <button class="nb"    id="n-timer"    onclick="go('timer')">⏱️ المؤقت</button>
+  <button class="nb"    id="n-notes"    onclick="go('notes')">📝 ملاحظات</button>
+  <button class="nb"    id="n-stats"    onclick="go('stats')">📊 إحصائيات</button>
+  <div class="n-sep"></div>
+  <button class="nb" id="n-phy" onclick="goSub('phy')"><div class="dot" style="background:var(--phy)"></div>فيزياء</button>
+  <button class="nb" id="n-eng" onclick="goSub('eng')"><div class="dot" style="background:var(--eng)"></div>إنجليزي</button>
+  <button class="nb" id="n-mat" onclick="goSub('mat')"><div class="dot" style="background:var(--mat)"></div>رياضيات</button>
+  <button class="nb" id="n-isl" onclick="goSub('isl')"><div class="dot" style="background:var(--isl)"></div>إسلامية</button>
+  <button class="nb" id="n-bio" onclick="goSub('bio')"><div class="dot" style="background:var(--bio)"></div>أحياء</button>
+  <button class="nb" id="n-che" onclick="goSub('che')"><div class="dot" style="background:var(--che)"></div>كيمياء</button>
+  <button class="nb" id="n-arb" onclick="goSub('arb')"><div class="dot" style="background:var(--arb)"></div>عربي</button>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="page-home">
+<div class="wrap">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+    <div>
+      <h1 id="greeting" style="font-size:clamp(22px,4vw,34px);font-weight:900;"></h1>
+      <p style="color:var(--muted2);font-size:13px;margin-top:4px;">5 يناير — 1 أكتوبر 2026 &nbsp;•&nbsp; 20 أسبوع</p>
+    </div>
+    <div id="home-date" style="font-size:13px;color:var(--muted);background:var(--s2);padding:8px 14px;border-radius:9px;border:1px solid var(--border);"></div>
+  </div>
+
+  <!-- Top stats -->
+  <div class="g4" style="margin-bottom:22px;" id="home-stats"></div>
+
+  <!-- Streak + Quote + Today -->
+  <div class="g3" style="margin-bottom:22px;">
+    <div class="streak-box">
+      <div style="font-size:28px;margin-bottom:6px;">🔥</div>
+      <div class="streak-n" id="h-streak">0</div>
+      <div style="color:var(--muted2);font-size:13px;margin-top:6px;">أيام متتالية</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;">آخر دراسة: <span id="h-last">—</span></div>
+    </div>
+    <div class="quote-box" style="display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:11px;color:var(--gold);margin-bottom:8px;font-weight:700;">💡 اقتباس اليوم</div>
+      <div id="daily-quote" style="font-size:14px;line-height:1.8;font-weight:500;"></div>
+    </div>
+    <div class="card">
+      <div class="stitle" style="font-size:13px;">📋 محاضرات اليوم</div>
+      <div id="h-today"></div>
+    </div>
+  </div>
+
+  <!-- Subject progress -->
+  <div class="stitle">📚 تقدم المواد</div>
+  <div class="g3" style="margin-bottom:22px;" id="h-subjects"></div>
+
+  <!-- Overall ring -->
+  <div class="g2" style="margin-bottom:22px;">
+    <div class="card">
+      <div class="stitle">🎯 التقدم الإجمالي</div>
+      <div class="ring-wrap" style="height:180px;">
+        <svg width="160" height="160" viewBox="0 0 160 160" id="ring-svg">
+          <circle cx="80" cy="80" r="65" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="16"/>
+          <circle cx="80" cy="80" r="65" fill="none" stroke="url(#ringGrad)" stroke-width="16"
+            stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408" id="ring-circle"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-label">
+          <div id="ring-pct" style="font-size:28px;font-weight:900;color:var(--phy);">0%</div>
+          <div style="font-size:11px;color:var(--muted);">إجمالي</div>
+        </div>
+      </div>
+      <div id="ring-info" style="text-align:center;margin-top:10px;font-size:12px;color:var(--muted2);"></div>
+    </div>
+    <div class="card">
+      <div class="stitle">🏆 آخر الإنجازات</div>
+      <div id="h-ach"></div>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="stitle">⚡ إجراءات سريعة</div>
+  <div class="g4">
+    <button class="btn" onclick="go('calendar')" style="padding:14px;">📅 سجّل يوم دراسة</button>
+    <button class="btn" onclick="go('timer')"    style="padding:14px;">⏱️ ابدأ جلسة</button>
+    <button class="btn" onclick="go('notes')"    style="padding:14px;">📝 أضف ملاحظة</button>
+    <button class="btn" onclick="go('achieve')"  style="padding:14px;">🏆 شاهد الإنجازات</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══ SCHEDULE ═══ -->
+<div class="page" id="page-schedule">
+<div class="wrap">
+  <div class="stitle" style="font-size:22px;margin-bottom:4px;">🗓️ الجدول الأسبوعي</div>
+  <p style="color:var(--muted2);font-size:13px;margin-bottom:24px;">4 محاضرات يومياً × 7 أيام = 28 محاضرة أسبوعياً</p>
+
+  <!-- Day cards -->
+  <div class="g7" style="margin-bottom:24px;" id="sched-days"></div>
+
+  <!-- Table view -->
+  <div class="card" style="overflow-x:auto;margin-bottom:20px;">
+    <div class="stitle">📋 جدول مفصل</div>
+    <table style="width:100%;border-collapse:collapse;min-width:700px;" id="sched-table"></table>
+  </div>
+
+  <!-- Weekly bars -->
+  <div class="g2">
+    <div class="card">
+      <div class="stitle">📊 محاضرات الأسبوع</div>
+      <div id="sched-bars"></div>
+    </div>
+    <div class="card">
+      <div class="stitle">💡 استراتيجية الدراسة</div>
+      <div style="font-size:13px;color:var(--muted2);line-height:2.1;">
+        🧠 <b style="color:var(--text)">8:00 ص</b> — مادة فهمية ثقيلة (فيزياء/رياضيات)<br>
+        📖 <b style="color:var(--text)">10:00 ص</b> — مادة فهمية ثانية<br>
+        🌤️ <b style="color:var(--text)">12-3 م</b> — راحة + غداء<br>
+        📚 <b style="color:var(--text)">4:00 م</b> — مادة ثالثة<br>
+        💡 <b style="color:var(--text)">6:00 م</b> — حفظيات / لغات<br>
+        🌙 <b style="color:var(--text)">قبل النوم</b> — مراجعة خفيفة 15 د
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ CALENDAR ═══ -->
+<div class="page" id="page-calendar">
+<div class="wrap">
+  <div class="stitle" style="font-size:22px;margin-bottom:4px;">📅 الرزنامة</div>
+  <p style="color:var(--muted2);font-size:13px;margin-bottom:24px;">سجّل أيام دراستك وتابع تقدمك</p>
+
+  <div class="g2" style="margin-bottom:22px;">
+    <!-- Calendar -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <button class="btn" onclick="chMo(-1)" style="padding:7px 14px;">→</button>
+        <div style="font-size:17px;font-weight:900;" id="cal-title"></div>
+        <button class="btn" onclick="chMo(1)"  style="padding:7px 14px;">←</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-dn">أح</div><div class="cal-dn">إث</div><div class="cal-dn">ثل</div>
+        <div class="cal-dn">أر</div><div class="cal-dn">خم</div><div class="cal-dn">جم</div><div class="cal-dn">سب</div>
+        <div id="cal-cells" style="display:contents;"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);">
+        <div style="display:flex;align-items:center;gap:5px;"><div style="width:10px;height:10px;border-radius:3px;background:rgba(52,211,153,.3);border:1px solid rgba(52,211,153,.5)"></div>درست</div>
+        <div style="display:flex;align-items:center;gap:5px;"><div style="width:10px;height:10px;border-radius:3px;border:1px solid var(--gold)"></div>اليوم</div>
+        <div style="display:flex;align-items:center;gap:5px;"><div style="width:10px;height:10px;border-radius:3px;border:1px solid var(--phy)"></div>محدد</div>
+      </div>
+    </div>
+
+    <!-- Log panel -->
+    <div class="card">
+      <div class="stitle" style="font-size:14px;">✏️ تسجيل اليوم</div>
+      <div style="font-size:13px;color:var(--muted2);margin-bottom:12px;">اليوم المحدد: <b id="sel-lbl" style="color:var(--gold)">—</b></div>
+      <div id="cal-chk" style="margin-bottom:14px;"></div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-primary" onclick="saveDay()" style="flex:1;padding:11px;">✅ حفظ</button>
+        <button class="btn btn-danger"  onclick="clearDay()" style="padding:11px;">🗑️</button>
+      </div>
+      <div class="note-area" id="cal-note" placeholder="ملاحظة لهذا اليوم..." style="min-height:80px;"></div>
+      <button class="btn" onclick="saveDayNote()" style="margin-top:8px;width:100%;padding:9px;">💾 حفظ الملاحظة</button>
+      <div id="day-saved" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Calendar stats -->
+  <div class="g4" id="cal-stats"></div>
+</div>
+</div>
+
+<!-- ═══ ACHIEVEMENTS ═══ -->
+<div class="page" id="page-achieve">
+<div class="wrap">
+  <div class="stitle" style="font-size:22px;margin-bottom:4px;">🏆 الإنجازات</div>
+  <p style="color:var(--muted2);font-size:13px;margin-bottom:20px;">أكمل المهام لفتح الشارات</p>
+  <div class="g4" style="margin-bottom:22px;" id="ach-stats"></div>
+  <div class="tabs" id="ach-tabs">
+    <button class="tab on" onclick="filterAch('all',this)">الكل</button>
+    <button class="tab" onclick="filterAch('open',this)">مفتوحة</button>
+    <button class="tab" onclick="filterAch('lock',this)">مقفلة</button>
+  </div>
+  <div id="ach-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+</div>
+</div>
+
+<!-- ═══ TIMER ═══ -->
+<div class="page" id="page-timer">
+<div class="wrap">
+  <div class="stitle" style="font-size:22px;margin-bottom:4px;">⏱️ مؤقت الدراسة</div>
+  <p style="color:var(--muted2);font-size:13px;margin-bottom:24px;">بوميدورو وجلسات حرة</p>
+  <div class="g2">
+    <div>
+      <div class="timer-box" style="margin-bottom:16px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:700;" id="timer-mode-lbl">🍅 بوميدورو — 25 دقيقة</div>
+        <div class="timer-display" id="timer-disp">25:00</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;" id="timer-session-lbl">جلسة 1</div>
+      </div>
+      <div class="timer-btns">
+        <button class="btn btn-primary" onclick="timerStart()" id="tb-start">▶ ابدأ</button>
+        <button class="btn" onclick="timerPause()" id="tb-pause" style="display:none">⏸ إيقاف</button>
+        <button class="btn" onclick="timerReset()">↺ إعادة</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn" onclick="setMode(25,'🍅 بوميدورو — 25 دقيقة')">25 د</button>
+        <button class="btn" onclick="setMode(5,'☕ استراحة — 5 دقائق')">5 د</button>
+        <button class="btn" onclick="setMode(15,'🌿 استراحة طويلة — 15 دقيقة')">15 د</button>
+        <button class="btn" onclick="setMode(45,'📚 جلسة طويلة — 45 دقيقة')">45 د</button>
+        <button class="btn" onclick="setMode(60,'🔥 ساعة كاملة')">60 د</button>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="stitle" style="font-size:14px;">📊 إحصائيات الجلسات</div>
+        <div class="g2" id="timer-stats"></div>
+      </div>
+      <div class="card">
+        <div class="stitle" style="font-size:14px;">📅 جلسات اليوم</div>
+        <div id="timer-sessions" style="font-size:13px;color:var(--muted2);"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ NOTES ═══ -->
+<div class="page" id="page-notes">
+<div class="wrap">
+  <div class="stitle" style="font-size:22px;margin-bottom:4px;">📝 الملاحظات</div>
+  <p style="color:var(--muted2);font-size:13px;margin-bottom:20px;">ملاحظاتك لكل مادة</p>
+  <div class="tabs" id="notes-tabs"></div>
+  <div id="notes-content"></div>
+</div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<div class="page" id="page-stats">
+<div class="wrap">
+  <div class="stitle" style="font-size:22px;margin-bottom:4px;">📊 الإحصائيات التفصيلية</div>
+  <p style="color:var(--muted2);font-size:13px;margin-bottom:24px;">تحليل شامل لتقدمك</p>
+  <div class="g4" style="margin-bottom:22px;" id="stats-top"></div>
+  <div class="g2" style="margin-bottom:22px;">
+    <div class="card">
+      <div class="stitle">📈 تقدم كل مادة</div>
+      <div id="stats-bars"></div>
+    </div>
+    <div class="card">
+      <div class="stitle">📅 أنشط أيام الدراسة</div>
+      <div id="stats-days"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:22px;">
+    <div class="stitle">📆 مخطط الأسابيع</div>
+    <div id="stats-weeks" style="overflow-x:auto;"></div>
+  </div>
+  <div class="card">
+    <div class="stitle">🎯 توقع الإنجاز</div>
+    <div id="stats-forecast"></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ SUBJECT PAGE ═══ -->
+<div class="page" id="page-sub">
+<div class="wrap">
+  <button class="btn back-btn" onclick="go('home')">← رجوع</button>
+  <div id="sub-content"></div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════
+const SUBS = {
+  phy:{name:'فيزياء',  icon:'⚛️', color:'var(--phy)',  cls:'phy', bg:'var(--phy-bg)',  total:100, pw:5, desc:'4 فصول كاملة', chapters:['الميكانيك','الحرارة','الكهرباء','الضوء']},
+  eng:{name:'إنجليزي', icon:'🇬🇧', color:'var(--eng)',  cls:'eng', bg:'var(--eng-bg)',  total:110, pw:5, desc:'5 وحدات كاملة', chapters:['الوحدة 1','الوحدة 2','الوحدة 3','الوحدة 4','الوحدة 5']},
+  mat:{name:'رياضيات', icon:'📐', color:'var(--mat)',  cls:'mat', bg:'var(--mat-bg)',  total:116, pw:6, desc:'3 فصول كاملة', chapters:['الجبر','التفاضل','التكامل']},
+  isl:{name:'إسلامية', icon:'☪️', color:'var(--isl)',  cls:'isl', bg:'var(--isl-bg)',  total:35,  pw:2, desc:'3 وحدات', chapters:['الوحدة 1','الوحدة 2','الوحدة 3']},
+  bio:{name:'أحياء',   icon:'🧬', color:'var(--bio)',  cls:'bio', bg:'var(--bio-bg)',  total:62,  pw:3, desc:'3 فصول كاملة', chapters:['الخلية','الوراثة','المنظومات']},
+  che:{name:'كيمياء',  icon:'🧪', color:'var(--che)',  cls:'che', bg:'var(--che-bg)',  total:110, pw:5, desc:'3 فصول كاملة', chapters:['الكيمياء العامة','العضوية','اللاعضوية']},
+  arb:{name:'عربي',    icon:'✍️', color:'var(--arb)',  cls:'arb', bg:'var(--arb-bg)',  total:68,  pw:4, desc:'قواعد + أدب', chapters:['الأساسيات','الاستفهام','النفي','الأدب']}
+};
+
+const WEEKLY = {
+  6:['phy','mat','che','isl'],
+  0:['eng','mat','bio','arb'],
+  1:['phy','mat','che','eng'],
+  2:['mat','bio','arb','isl'],
+  3:['phy','mat','eng','bio'],
+  4:['che','eng','mat','arb'],
+  5:['phy','che','bio','arb']
+};
+
+const TIMES = ['8:00 ص','10:00 ص','4:00 م','6:00 م'];
+const DAYS_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+const QUOTES = [
+  'النجاح هو مجموع الجهود الصغيرة المتكررة يوماً بعد يوم.',
+  'كل محاضرة تنهيها هي خطوة نحو حلمك.',
+  'الانضباط هو الجسر بين الأهداف والإنجازات.',
+  'لا تقل لا أستطيع، قل لم أتعلم بعد.',
+  'العلم نور والجهل ظلام — أضئ طريقك.',
+  'من جد وجد، ومن زرع حصد.',
+  'الوقت الذي تستثمره اليوم سيعود عليك غداً.',
+  'الاستمرار هو سر الوصول.',
+  'كل يوم تدرس فيه هو يوم تتقدم فيه.',
+  'الصبر على التعلم أجمل من الندم على الجهل.',
+];
+
+const ACHIEVEMENTS = [
+  {id:'first',   icon:'🌱', name:'البداية الأولى',       desc:'أكمل أول محاضرة',                   cat:'عام',    chk:()=>totalDone()>=1},
+  {id:'s10',     icon:'💪', name:'عشرة محاضرات',          desc:'أكمل 10 محاضرات',                    cat:'عام',    chk:()=>totalDone()>=10},
+  {id:'s50',     icon:'⭐', name:'نصف المئة',              desc:'أكمل 50 محاضرة',                     cat:'عام',    chk:()=>totalDone()>=50},
+  {id:'s100',    icon:'💯', name:'المئة الأولى',           desc:'أكمل 100 محاضرة',                    cat:'عام',    chk:()=>totalDone()>=100},
+  {id:'s300',    icon:'🌟', name:'منتصف الرحلة',           desc:'أكمل 300 محاضرة',                    cat:'عام',    chk:()=>totalDone()>=300},
+  {id:'s601',    icon:'🏆', name:'الأسطورة!',              desc:'أكمل جميع المحاضرات (601)',           cat:'عام',    chk:()=>totalDone()>=601},
+  {id:'str3',    icon:'🔥', name:'3 أيام متتالية',         desc:'ادرس 3 أيام بدون انقطاع',            cat:'ستريك',  chk:()=>getStreak()>=3},
+  {id:'str7',    icon:'⚡', name:'أسبوع كامل',             desc:'ادرس 7 أيام متتالية',                cat:'ستريك',  chk:()=>getStreak()>=7},
+  {id:'str14',   icon:'💥', name:'أسبوعان نار!',           desc:'ادرس 14 يوم متتالي',                 cat:'ستريك',  chk:()=>getStreak()>=14},
+  {id:'str30',   icon:'🚀', name:'شهر بلا توقف!',          desc:'ادرس 30 يوم متتالي',                 cat:'ستريك',  chk:()=>getStreak()>=30},
+  {id:'phy25',   icon:'⚛️', name:'فيزيائي مبتدئ',         desc:'أكمل 25 محاضرة فيزياء',              cat:'فيزياء', chk:()=>getDone('phy')>=25},
+  {id:'phy_ok',  icon:'🔭', name:'فيزياء مكتملة!',        desc:'أنهيت 100 محاضرة فيزياء',            cat:'فيزياء', chk:()=>getDone('phy')>=100},
+  {id:'mat25',   icon:'🔢', name:'عاشق الأرقام',           desc:'أكمل 25 محاضرة رياضيات',             cat:'رياضيات',chk:()=>getDone('mat')>=25},
+  {id:'mat_ok',  icon:'📏', name:'رياضيات مكتملة!',       desc:'أنهيت 116 محاضرة رياضيات',           cat:'رياضيات',chk:()=>getDone('mat')>=116},
+  {id:'eng25',   icon:'🗣️', name:'إنجليزي مبتدئ',         desc:'أكمل 25 محاضرة إنجليزي',             cat:'إنجليزي',chk:()=>getDone('eng')>=25},
+  {id:'eng_ok',  icon:'🎓', name:'إنجليزي مكتمل!',        desc:'أنهيت 110 محاضرات إنجليزي',          cat:'إنجليزي',chk:()=>getDone('eng')>=110},
+  {id:'isl_ok',  icon:'☪️', name:'إسلامية مكتملة!',       desc:'أنهيت 35 محاضرة إسلامية',            cat:'إسلامية',chk:()=>getDone('isl')>=35},
+  {id:'bio_ok',  icon:'🧬', name:'أحياء مكتملة!',         desc:'أنهيت 62 محاضرة أحياء',              cat:'أحياء',  chk:()=>getDone('bio')>=62},
+  {id:'che_ok',  icon:'🧪', name:'كيمياء مكتملة!',        desc:'أنهيت 110 محاضرات كيمياء',           cat:'كيمياء', chk:()=>getDone('che')>=110},
+  {id:'arb_ok',  icon:'✍️', name:'عربي مكتمل!',           desc:'أنهيت 68 محاضرة عربي',               cat:'عربي',   chk:()=>getDone('arb')>=68},
+  {id:'d10',     icon:'📅', name:'10 أيام دراسة',          desc:'سجّل 10 أيام في الرزنامة',           cat:'رزنامة', chk:()=>Object.keys(getS().cal||{}).length>=10},
+  {id:'d30',     icon:'🗓️', name:'شهر كامل',               desc:'سجّل 30 يوم في الرزنامة',            cat:'رزنامة', chk:()=>Object.keys(getS().cal||{}).length>=30},
+  {id:'d60',     icon:'📆', name:'شهران كاملان',            desc:'سجّل 60 يوم في الرزنامة',            cat:'رزنامة', chk:()=>Object.keys(getS().cal||{}).length>=60},
+  {id:'pomo5',   icon:'🍅', name:'5 بوميدورو',              desc:'أكمل 5 جلسات بوميدورو',             cat:'مؤقت',   chk:()=>(getS().pomo||0)>=5},
+  {id:'pomo20',  icon:'🔥', name:'20 بوميدورو',             desc:'أكمل 20 جلسة بوميدورو',             cat:'مؤقت',   chk:()=>(getS().pomo||0)>=20},
+  {id:'all7',    icon:'💎', name:'يوم الإنجاز الكبير',      desc:'ادرس كل المواد السبع في أسبوع واحد', cat:'عام',    chk:()=>weekAll7()},
+];
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+function getS(){ try{return JSON.parse(localStorage.getItem('sp26')||'{}')}catch{return{}} }
+function setS(s){ localStorage.setItem('sp26',JSON.stringify(s)) }
+function updS(fn){ const s=getS(); fn(s); setS(s); }
+
+function getDone(sub){
+  const s=getS();
+  return s.lec&&s.lec[sub] ? s.lec[sub].filter(Boolean).length : 0;
+}
+function totalDone(){ return Object.keys(SUBS).reduce((a,k)=>a+getDone(k),0); }
+function isLecDone(sub,i){ const s=getS(); return !!(s.lec&&s.lec[sub]&&s.lec[sub][i]); }
+function toggleLec(sub,i){
+  updS(s=>{
+    if(!s.lec) s.lec={};
+    if(!s.lec[sub]) s.lec[sub]=[];
+    s.lec[sub][i]=!s.lec[sub][i];
+  });
+  checkAch();
+}
+
+function getStreak(){
+  const cal=getS().cal||{};
+  let streak=0, d=new Date(); d.setHours(0,0,0,0);
+  for(let i=0;i<200;i++){
+    const k=d.toISOString().split('T')[0];
+    if(cal[k]&&cal[k].subjects&&cal[k].subjects.length>0) streak++;
+    else if(i>0) break;
+    d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
+
+function weekAll7(){
+  const cal=getS().cal||{};
+  const seen=new Set();
+  const keys=Object.keys(cal).sort().slice(-7);
+  keys.forEach(k=>{ if(cal[k]&&cal[k].subjects) cal[k].subjects.forEach(s=>seen.add(s)); });
+  return Object.keys(SUBS).every(s=>seen.has(s));
+}
+
+// ══════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════
+let curPage='home';
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-'+page).classList.add('active');
+  const nb=document.getElementById('n-'+page);
+  if(nb) nb.classList.add('on');
+  curPage=page;
+  ({home:renderHome,schedule:renderSchedule,calendar:renderCal,achieve:renderAchieve,
+    timer:renderTimer,notes:renderNotes,stats:renderStats}[page]||(() =>{}))();
+  window.scrollTo(0,0);
+}
+function goSub(sub){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-sub').classList.add('active');
+  const nb=document.getElementById('n-'+sub);
+  if(nb) nb.classList.add('on');
+  curPage='sub-'+sub;
+  renderSub(sub);
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════════════
+// HOME
+// ══════════════════════════════════════════════════
+function renderHome(){
+  const now=new Date();
+  const h=now.getHours();
+  const g=h<5?'🌙 تصبح على خير!':h<12?'🌅 صباح الخير!':h<17?'☀️ طاب مساؤك!':'🌙 مساء النور!';
+  document.getElementById('greeting').textContent=g;
+  document.getElementById('home-date').textContent=
+    `${DAYS_AR[now.getDay()]} ${now.getDate()} ${MONTHS_AR[now.getMonth()]} ${now.getFullYear()}`;
+
+  const tot=Object.values(SUBS).reduce((a,s)=>a+s.total,0);
+  const done=totalDone();
+  const pct=Math.round(done/tot*100);
+  const str=getStreak();
+  const cal=getS().cal||{};
+  const calKeys=Object.keys(cal);
+  const last=calKeys.length ? calKeys.sort().slice(-1)[0].replace(/-/g,'/') : '—';
+
+  document.getElementById('h-streak').textContent=str;
+  document.getElementById('h-last').textContent=last;
+  document.getElementById('daily-quote').textContent=QUOTES[now.getDate()%QUOTES.length];
+
+  document.getElementById('home-stats').innerHTML=`
+    <div class="stat"><div class="stat-n" style="color:var(--mat)">${done}</div><div class="stat-l">محاضرة أنجزت</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--muted)">${tot-done}</div><div class="stat-l">محاضرة متبقية</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--gold)">${pct}%</div><div class="stat-l">نسبة الإنجاز</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--arb)">${(getS().unlocked||[]).length}/${ACHIEVEMENTS.length}</div><div class="stat-l">إنجاز</div></div>
+  `;
+
+  // Ring
+  const offset=408-(408*pct/100);
+  const ring=document.getElementById('ring-circle');
+  if(ring){ ring.style.strokeDashoffset=408; setTimeout(()=>ring.style.strokeDashoffset=offset,100); }
+  const rp=document.getElementById('ring-pct');
+  if(rp){ rp.textContent=pct+'%'; }
+  const ri=document.getElementById('ring-info');
+  if(ri) ri.textContent=`${done} من ${tot} محاضرة مكتملة`;
+
+  // Today
+  const daySubjs=WEEKLY[now.getDay()]||[];
+  document.getElementById('h-today').innerHTML=daySubjs.map((sk,i)=>{
+    const sub=SUBS[sk];
+    return `<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:16px">${sub.icon}</span>
+      <span style="font-size:13px;font-weight:700;color:${sub.color}">${sub.name}</span>
+      <span style="margin-right:auto;font-size:11px;color:var(--muted);background:var(--s3);padding:2px 8px;border-radius:6px;">${TIMES[i]}</span>
+    </div>`;
+  }).join('')||'<div style="color:var(--muted);font-size:13px;padding:8px 0;">لا محاضرات اليوم 🎉</div>';
+
+  // Subjects
+  document.getElementById('h-subjects').innerHTML=Object.entries(SUBS).map(([k,sub])=>{
+    const d=getDone(k), p=Math.round(d/sub.total*100);
+    return `<div class="card" style="cursor:pointer;border-radius:16px;transition:all .2s;" 
+      onclick="goSub('${k}')" onmouseover="this.style.borderColor='${sub.color.replace('var(','').replace(')','').replace('--','rgba(').replace(/phy|eng|mat|isl|bio|che|arb/,m=>({phy:'0,212,255',eng:'167,139,250',mat:'52,211,153',isl:'251,191,36',bio:'248,113,113',che:'251,146,60',arb:'244,114,182'})[m])+',.4)'}'"
+      onmouseout="this.style.borderColor='var(--border)'">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="font-size:24px">${sub.icon}</span>
+        <div style="flex:1">
+          <div style="font-weight:800;font-size:14px;">${sub.name}</div>
+          <div style="font-size:11px;color:var(--muted)">${sub.desc}</div>
+        </div>
+        <div style="font-size:20px;font-weight:900;color:${sub.color}">${p}%</div>
+      </div>
+      <div class="pb"><div class="pf" style="width:${p}%;background:${sub.color}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px;">
+        <span>${d}/${sub.total}</span><span>${sub.pw}/أسبوع</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Recent achievements
+  const unlocked=getS().unlocked||[];
+  const recent=ACHIEVEMENTS.filter(a=>unlocked.includes(a.id)).slice(-4);
+  document.getElementById('h-ach').innerHTML=recent.length ?
+    recent.map(a=>`<div class="ach open" style="margin-bottom:7px;">
+      <div class="ach-ico">${a.icon}</div>
+      <div><div class="ach-nm">${a.name}</div><div class="ach-ds">${a.desc}</div></div>
+      <div class="ach-tag open">✓</div>
+    </div>`).join('') :
+    '<div style="color:var(--muted);font-size:13px;padding:8px;">لا إنجازات بعد — ابدأ الدراسة! 🚀</div>';
+}
+
+// ══════════════════════════════════════════════════
+// SCHEDULE
+// ══════════════════════════════════════════════════
+function renderSchedule(){
+  // Day cards
+  const dayOrder=[6,0,1,2,3,4,5];
+  document.getElementById('sched-days').innerHTML=dayOrder.map(d=>{
+    const subjs=WEEKLY[d]||[];
+    const today=new Date().getDay()===d;
+    return `<div class="week-cell" style="${today?'border-color:var(--gold);':''}">
+      <div style="font-size:12px;font-weight:800;margin-bottom:10px;${today?'color:var(--gold)':''}">${DAYS_AR[d]}</div>
+      ${subjs.map((sk,i)=>{
+        const sub=SUBS[sk];
+        return `<div onclick="goSub('${sk}')" class="week-slot" style="background:${sub.bg};color:${sub.color};width:100%;display:block;">
+          ${sub.icon} ${sub.name}
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+
+  // Table
+  let thead=`<tr><th style="padding:10px;border:1px solid var(--border);background:var(--s1);">الوقت</th>`;
+  dayOrder.forEach(d=>{ thead+=`<th style="padding:10px;border:1px solid var(--border);background:var(--s1);font-size:12px;">${DAYS_AR[d]}</th>`; });
+  thead+='</tr>';
+  let tbody='';
+  [0,1,2,3].forEach(slot=>{
+    tbody+=`<tr><td style="padding:9px 10px;border:1px solid var(--border);font-size:11px;color:var(--muted);white-space:nowrap;">${TIMES[slot]}</td>`;
+    dayOrder.forEach(d=>{
+      const sk=(WEEKLY[d]||[])[slot];
+      if(sk){
+        const sub=SUBS[sk];
+        tbody+=`<td style="padding:7px;border:1px solid var(--border);text-align:center;">
+          <span class="week-slot" style="background:${sub.bg};color:${sub.color};" onclick="goSub('${sk}')">${sub.icon} ${sub.name}</span>
+        </td>`;
+      } else {
+        tbody+=`<td style="border:1px solid var(--border);text-align:center;color:var(--muted);font-size:11px;">—</td>`;
+      }
+    });
+    tbody+='</tr>';
+  });
+  document.getElementById('sched-table').innerHTML=thead+tbody;
+
+  // Bars
+  document.getElementById('sched-bars').innerHTML=Object.entries(SUBS).map(([k,sub])=>{
+    const d=getDone(k), p=Math.round(d/sub.total*100);
+    return `<div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+        <span>${sub.icon} ${sub.name}</span>
+        <span style="color:${sub.color}">${d}/${sub.total} — ${p}%</span>
+      </div>
+      <div class="pb"><div class="pf" style="width:${p}%;background:${sub.color}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════
+// CALENDAR
+// ══════════════════════════════════════════════════
+let calY=new Date().getFullYear(), calM=new Date().getMonth(), selDate=null;
+
+function chMo(dir){
+  calM+=dir;
+  if(calM>11){calM=0;calY++;}
+  if(calM<0){calM=11;calY--;}
+  renderCal();
+}
+
+function renderCal(){
+  document.getElementById('cal-title').textContent=MONTHS_AR[calM]+' '+calY;
+  const cal=getS().cal||{};
+  const first=new Date(calY,calM,1);
+  const last=new Date(calY,calM+1,0).getDate();
+  const today=new Date(); today.setHours(0,0,0,0);
+  let startDow=first.getDay();
+  let html='';
+  for(let i=0;i<startDow;i++) html+=`<div class="cal-d empty"></div>`;
+  for(let d=1;d<=last;d++){
+    const dt=new Date(calY,calM,d);
+    const key=dt.toISOString().split('T')[0];
+    const isToday=dt.getTime()===today.getTime();
+    const data=cal[key];
+    const hasSubs=data&&data.subjects&&data.subjects.length>0;
+    const isSel=selDate===key;
+    const dots=hasSubs?`<div class="cal-dots">${data.subjects.map(sk=>`<div class="cal-dot" style="background:${SUBS[sk]?.color||'#fff'}"></div>`).join('')}</div>`:'';
+    html+=`<div class="cal-d${isToday?' today':''}${hasSubs?' studied':''}${isSel?' sel':''}" onclick="selDay('${key}')">
+      <span>${d}</span>${dots}
+    </div>`;
+  }
+  document.getElementById('cal-cells').innerHTML=html;
+
+  // Stats
+  const keys=Object.keys(cal);
+  const total=keys.length;
+  const withSubs=keys.filter(k=>cal[k]&&cal[k].subjects&&cal[k].subjects.length>0).length;
+  const totalSubj=keys.reduce((a,k)=>a+(cal[k]&&cal[k].subjects?cal[k].subjects.length:0),0);
+  document.getElementById('cal-stats').innerHTML=`
+    <div class="stat"><div class="stat-n" style="color:var(--mat)">${withSubs}</div><div class="stat-l">يوم مسجل</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--phy)">${getStreak()}</div><div class="stat-l">أيام متتالية</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--eng)">${totalSubj}</div><div class="stat-l">مادة/مسجلة</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--gold)">${withSubs?Math.round(totalSubj/withSubs*10)/10:0}</div><div class="stat-l">مواد/يوم</div></div>
+  `;
+
+  renderDayPanel();
+}
+
+function selDay(key){
+  selDate=key;
+  document.getElementById('sel-lbl').textContent=key.replace(/-/g,'/');
+  renderDayPanel();
+  renderCal();
+}
+
+function renderDayPanel(){
+  const cal=getS().cal||{};
+  const data=selDate ? (cal[selDate]||{}) : {};
+  const checked=data.subjects||[];
+  const note=data.note||'';
+
+  document.getElementById('cal-chk').innerHTML=Object.entries(SUBS).map(([k,sub])=>{
+    const c=checked.includes(k);
+    return `<div class="chk-item" onclick="toggleChk('${k}')">
+      <input type="checkbox" id="cc-${k}" ${c?'checked':''} style="accent-color:${sub.color}" onclick="event.stopPropagation();toggleChk('${k}')">
+      <span style="font-size:15px">${sub.icon}</span>
+      <span style="font-size:13px;font-weight:700;color:${c?sub.color:'var(--text)'}">${sub.name}</span>
+    </div>`;
+  }).join('');
+
+  const na=document.getElementById('cal-note');
+  if(na){ na.value=note; na.contentEditable='true'; na.setAttribute('contenteditable','true'); na.textContent=note; }
+  // Use textarea approach
+  document.getElementById('cal-note').textContent=note;
+  document.getElementById('cal-note').setAttribute('data-note',note);
+
+  if(checked.length){
+    document.getElementById('day-saved').innerHTML=`<div style="font-size:12px;color:var(--muted2);">✅ مسجل: ${checked.map(k=>SUBS[k]?.icon+' '+SUBS[k]?.name).join(' • ')}</div>`;
+  } else {
+    document.getElementById('day-saved').innerHTML='';
+  }
+}
+
+function toggleChk(k){
+  if(!selDate){ showToast('⚠️ اختر يوماً أولاً'); return; }
+  const s=getS();
+  if(!s.cal) s.cal={};
+  if(!s.cal[selDate]) s.cal[selDate]={subjects:[],note:''};
+  const arr=s.cal[selDate].subjects||[];
+  const idx=arr.indexOf(k);
+  if(idx>=0) arr.splice(idx,1); else arr.push(k);
+  s.cal[selDate].subjects=arr;
+  setS(s);
+  renderDayPanel();
+  renderCal();
+}
+
+function saveDay(){
+  if(!selDate){ showToast('⚠️ اختر يوماً من الرزنامة'); return; }
+  const checked=Object.keys(SUBS).filter(k=>document.getElementById('cc-'+k)?.checked);
+  updS(s=>{
+    if(!s.cal) s.cal={};
+    if(!s.cal[selDate]) s.cal[selDate]={};
+    s.cal[selDate].subjects=checked;
+  });
+  checkAch();
+  showToast(`✅ تم حفظ يوم ${selDate.replace(/-/g,'/')}`);
+  renderCal();
+}
+
+function clearDay(){
+  if(!selDate) return;
+  updS(s=>{ if(s.cal&&s.cal[selDate]) delete s.cal[selDate]; });
+  renderCal();
+  showToast('🗑️ تم حذف اليوم');
+}
+
+function saveDayNote(){
+  if(!selDate){ showToast('⚠️ اختر يوماً'); return; }
+  const note=document.getElementById('cal-note').value||document.getElementById('cal-note').textContent||'';
+  updS(s=>{
+    if(!s.cal) s.cal={};
+    if(!s.cal[selDate]) s.cal[selDate]={subjects:[]};
+    s.cal[selDate].note=note;
+  });
+  showToast('💾 تم حفظ الملاحظة');
+}
+
+// ══════════════════════════════════════════════════
+// ACHIEVEMENTS
+// ══════════════════════════════════════════════════
+let achFilter='all';
+function filterAch(f,btn){
+  achFilter=f;
+  document.querySelectorAll('#ach-tabs .tab').forEach(t=>t.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  renderAchList();
+}
+
+function renderAchieve(){
+  const unlocked=getS().unlocked||[];
+  const done=unlocked.length, tot=ACHIEVEMENTS.length;
+  document.getElementById('ach-stats').innerHTML=`
+    <div class="stat"><div class="stat-n" style="color:var(--gold)">${done}</div><div class="stat-l">إنجاز مفتوح</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--muted)">${tot-done}</div><div class="stat-l">متبقي</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--mat)">${Math.round(done/tot*100)}%</div><div class="stat-l">مكتمل</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--phy)">${tot}</div><div class="stat-l">إجمالي</div></div>
+  `;
+  renderAchList();
+}
+
+function renderAchList(){
+  const unlocked=getS().unlocked||[];
+  let list=ACHIEVEMENTS;
+  if(achFilter==='open') list=list.filter(a=>unlocked.includes(a.id));
+  if(achFilter==='lock') list=list.filter(a=>!unlocked.includes(a.id));
+  document.getElementById('ach-list').innerHTML=list.map(a=>{
+    const ok=unlocked.includes(a.id);
+    return `<div class="ach ${ok?'open':'lock'}">
+      <div class="ach-ico">${a.icon}</div>
+      <div style="flex:1">
+        <div class="ach-nm">${a.name}</div>
+        <div class="ach-ds">${a.desc}</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">${a.cat}</div>
+      </div>
+      <div class="ach-tag ${ok?'open':'lock'}">${ok?'مفتوح ✓':'مقفل 🔒'}</div>
+    </div>`;
+  }).join('');
+}
+
+function checkAch(){
+  updS(s=>{
+    if(!s.unlocked) s.unlocked=[];
+    ACHIEVEMENTS.forEach(a=>{
+      if(!s.unlocked.includes(a.id)&&a.chk()){
+        s.unlocked.push(a.id);
+        setTimeout(()=>{ showToast(`🏆 إنجاز: ${a.name}!`); confetti(); },300);
+      }
+    });
+  });
+}
+
+// ══════════════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════════════
+let timerSec=25*60, timerRunning=false, timerInterval=null, timerMode=25;
+let timerModeLabel='🍅 بوميدورو — 25 دقيقة', sessionCount=0;
+
+function setMode(mins,lbl){
+  timerRunning=false;
+  clearInterval(timerInterval);
+  timerMode=mins;
+  timerSec=mins*60;
+  timerModeLabel=lbl;
+  document.getElementById('timer-mode-lbl').textContent=lbl;
+  document.getElementById('tb-start').style.display='';
+  document.getElementById('tb-pause').style.display='none';
+  renderTimerDisp();
+}
+
+function renderTimerDisp(){
+  const m=Math.floor(timerSec/60), s=timerSec%60;
+  document.getElementById('timer-disp').textContent=
+    String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function timerStart(){
+  if(timerRunning) return;
+  timerRunning=true;
+  document.getElementById('tb-start').style.display='none';
+  document.getElementById('tb-pause').style.display='';
+  timerInterval=setInterval(()=>{
+    if(timerSec<=0){
+      clearInterval(timerInterval);
+      timerRunning=false;
+      document.getElementById('tb-start').style.display='';
+      document.getElementById('tb-pause').style.display='none';
+      sessionCount++;
+      if(timerMode===25){
+        updS(s=>{ s.pomo=(s.pomo||0)+1; });
+        checkAch();
+      }
+      // Log session
+      updS(s=>{
+        if(!s.sessions) s.sessions=[];
+        s.sessions.push({date:new Date().toISOString(),mins:timerMode,label:timerModeLabel});
+      });
+      showToast(`✅ انتهت الجلسة! (${timerMode} دقيقة)`);
+      confetti();
+      renderTimerStats();
+      return;
+    }
+    timerSec--;
+    renderTimerDisp();
+    document.getElementById('timer-session-lbl').textContent=`جلسة ${sessionCount+1}`;
+  },1000);
+}
+
+function timerPause(){
+  timerRunning=false;
+  clearInterval(timerInterval);
+  document.getElementById('tb-start').style.display='';
+  document.getElementById('tb-pause').style.display='none';
+}
+
+function timerReset(){
+  timerRunning=false;
+  clearInterval(timerInterval);
+  timerSec=timerMode*60;
+  document.getElementById('tb-start').style.display='';
+  document.getElementById('tb-pause').style.display='none';
+  renderTimerDisp();
+}
+
+function renderTimer(){
+  renderTimerDisp();
+  renderTimerStats();
+}
+
+function renderTimerStats(){
+  const s=getS();
+  const pomo=s.pomo||0;
+  const sessions=s.sessions||[];
+  const today=new Date().toISOString().split('T')[0];
+  const todaySess=sessions.filter(s=>s.date.startsWith(today));
+  const todayMins=todaySess.reduce((a,s)=>a+s.mins,0);
+
+  document.getElementById('timer-stats').innerHTML=`
+    <div class="stat-card card"><div class="stat-n" style="color:var(--gold)">${pomo}</div><div class="stat-l">بوميدورو كلي</div></div>
+    <div class="stat-card card"><div class="stat-n" style="color:var(--mat)">${todayMins}</div><div class="stat-l">دقيقة اليوم</div></div>
+  `;
+
+  document.getElementById('timer-sessions').innerHTML=todaySess.length ?
+    todaySess.map(s=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;">
+      <span>${s.label}</span>
+      <span style="color:var(--muted)">${new Date(s.date).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})}</span>
+    </div>`).join('') :
+    '<div style="color:var(--muted);font-size:12px;padding:8px 0;">لا جلسات اليوم بعد</div>';
+}
+
+// ══════════════════════════════════════════════════
+// NOTES
+// ══════════════════════════════════════════════════
+let notesSub='general';
+function renderNotes(){
+  const tabs=['general',...Object.keys(SUBS)];
+  document.getElementById('notes-tabs').innerHTML=tabs.map(k=>`
+    <button class="tab ${notesSub===k?'on':''}" onclick="setNoteTab('${k}',this)">
+      ${k==='general'?'📋 عام':SUBS[k].icon+' '+SUBS[k].name}
+    </button>`).join('');
+  renderNoteContent();
+}
+
+function setNoteTab(k,btn){
+  notesSub=k;
+  document.querySelectorAll('#notes-tabs .tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  renderNoteContent();
+}
+
+function renderNoteContent(){
+  const notes=getS().notes||{};
+  const val=notes[notesSub]||'';
+  const sub=SUBS[notesSub];
+  document.getElementById('notes-content').innerHTML=`
+    <div class="card">
+      <div class="stitle">${sub?sub.icon+' '+sub.name+' — ملاحظاتي':'📋 ملاحظات عامة'}</div>
+      <textarea class="note-area" id="note-ta" placeholder="اكتب ملاحظاتك هنا...">${val}</textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn btn-primary" onclick="saveNote()" style="flex:1;padding:10px;">💾 حفظ</button>
+        <button class="btn btn-danger" onclick="clearNote()" style="padding:10px;">🗑️ مسح</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;" id="note-saved"></div>
+    </div>
+  `;
+}
+
+function saveNote(){
+  const val=document.getElementById('note-ta')?.value||'';
+  updS(s=>{ if(!s.notes) s.notes={}; s.notes[notesSub]=val; });
+  document.getElementById('note-saved').textContent='✅ تم الحفظ — '+new Date().toLocaleTimeString('ar');
+  showToast('💾 تم حفظ الملاحظة');
+}
+
+function clearNote(){
+  const ta=document.getElementById('note-ta');
+  if(ta) ta.value='';
+  updS(s=>{ if(s.notes) s.notes[notesSub]=''; });
+  document.getElementById('note-saved').textContent='';
+  showToast('🗑️ تم مسح الملاحظة');
+}
+
+// ══════════════════════════════════════════════════
+// STATS
+// ══════════════════════════════════════════════════
+function renderStats(){
+  const tot=Object.values(SUBS).reduce((a,s)=>a+s.total,0);
+  const done=totalDone();
+  const cal=getS().cal||{};
+  const calKeys=Object.keys(cal).filter(k=>cal[k]&&cal[k].subjects&&cal[k].subjects.length>0);
+  const streak=getStreak();
+  const pomo=getS().pomo||0;
+
+  document.getElementById('stats-top').innerHTML=`
+    <div class="stat"><div class="stat-n" style="color:var(--mat)">${done}/${tot}</div><div class="stat-l">محاضرة مكتملة</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--gold)">${Math.round(done/tot*100)}%</div><div class="stat-l">نسبة الإنجاز</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--phy)">${streak}</div><div class="stat-l">أيام متتالية</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--arb)">${pomo}</div><div class="stat-l">جلسة بوميدورو</div></div>
+  `;
+
+  // Bars
+  document.getElementById('stats-bars').innerHTML=Object.entries(SUBS).map(([k,sub])=>{
+    const d=getDone(k), p=Math.round(d/sub.total*100);
+    return `<div style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+        <span>${sub.icon} ${sub.name}</span>
+        <span style="color:${sub.color};font-weight:700;">${d}/${sub.total} — ${p}%</span>
+      </div>
+      <div class="pb" style="height:8px;"><div class="pf" style="width:${p}%;background:${sub.color}"></div></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;">
+        ${p===100?'✅ مكتمل!':`متبقي: ${sub.total-d} محاضرة • ~${Math.ceil((sub.total-d)/sub.pw)} أسبوع`}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Days analysis
+  const dayCounts=[0,0,0,0,0,0,0];
+  calKeys.forEach(k=>{ const d=new Date(k).getDay(); dayCounts[d]++; });
+  const maxDay=Math.max(...dayCounts)||1;
+  document.getElementById('stats-days').innerHTML=DAYS_AR.map((name,i)=>{
+    const c=dayCounts[i], p=Math.round(c/maxDay*100);
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+        <span>${name}</span><span style="color:var(--muted2)">${c} يوم</span>
+      </div>
+      <div class="pb"><div class="pf" style="width:${p}%;background:var(--eng)"></div></div>
+    </div>`;
+  }).join('');
+
+  // Weeks heatmap
+  const now=new Date();
+  let heatHtml='<div style="display:flex;gap:4px;flex-wrap:wrap;">';
+  for(let w=19;w>=0;w--){
+    const wStart=new Date(now); wStart.setDate(now.getDate()-w*7);
+    let wHtml=`<div style="display:flex;flex-direction:column;gap:3px;">`;
+    for(let d=0;d<7;d++){
+      const dt=new Date(wStart); dt.setDate(wStart.getDate()+d);
+      const key=dt.toISOString().split('T')[0];
+      const data=cal[key];
+      const count=data&&data.subjects?data.subjects.length:0;
+      const opacity=count===0?0.04:count<=2?0.3:count<=4?0.6:1;
+      wHtml+=`<div title="${key}: ${count} مواد" style="width:12px;height:12px;border-radius:3px;background:rgba(52,211,153,${opacity});border:1px solid rgba(255,255,255,.04);"></div>`;
+    }
+    wHtml+='</div>';
+    heatHtml+=wHtml;
+  }
+  heatHtml+='</div><div style="font-size:11px;color:var(--muted);margin-top:8px;">← 20 أسبوع الأخيرة (كل عمود = أسبوع، كل خانة = يوم)</div>';
+  document.getElementById('stats-weeks').innerHTML=heatHtml;
+
+  // Forecast
+  const weeksLeft=Math.ceil((new Date('2026-10-01')-now)/(7*24*60*60*1000));
+  document.getElementById('stats-forecast').innerHTML=`<div class="g3">
+    ${Object.entries(SUBS).map(([k,sub])=>{
+      const d=getDone(k), rem=sub.total-d;
+      const wNeeded=Math.ceil(rem/sub.pw);
+      const ok=wNeeded<=weeksLeft;
+      return `<div class="card-sm" style="border-color:${ok?'rgba(52,211,153,.3)':'rgba(239,68,68,.3)'};">
+        <div style="font-size:13px;font-weight:800;margin-bottom:6px;">${sub.icon} ${sub.name}</div>
+        <div style="font-size:11px;color:var(--muted);">متبقي: ${rem} محاضرة</div>
+        <div style="font-size:11px;color:var(--muted);">تحتاج: ${wNeeded} أسبوع</div>
+        <div style="font-size:12px;font-weight:700;margin-top:6px;color:${ok?'var(--mat)':'var(--red)'};">
+          ${ok?`✅ ستنتهي في ${wNeeded} أسبوع`:`⚠️ تحتاج تسريع!`}
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+// SUBJECT DETAIL
+// ══════════════════════════════════════════════════
+function renderSub(sub){
+  const s=SUBS[sub];
+  const done=getDone(sub), pct=Math.round(done/s.total*100);
+  const wLeft=Math.ceil((new Date('2026-10-01')-new Date())/(7*24*60*60*1000));
+  const wNeed=Math.ceil((s.total-done)/s.pw);
+
+  // Build lectures
+  const lecHtml=Array.from({length:s.total},(_,i)=>{
+    const on=isLecDone(sub,i);
+    return `<button class="lb ${on?'on '+s.cls:''}" onclick="clickLec('${sub}',${i})" id="lb-${sub}-${i}">${i+1}</button>`;
+  }).join('');
+
+  // Subject achievements
+  const unlocked=getS().unlocked||[];
+  const subAch=ACHIEVEMENTS.filter(a=>a.id.includes(sub)||a.cat===s.name);
+
+  document.getElementById('sub-content').innerHTML=`
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;">
+      <div style="font-size:44px">${s.icon}</div>
+      <div>
+        <h1 style="font-size:28px;font-weight:900;color:${s.color}">${s.name}</h1>
+        <p style="color:var(--muted2);font-size:13px;">${s.desc} • ${s.pw} محاضرات أسبوعياً</p>
+      </div>
+    </div>
+
+    <div class="g4" style="margin-bottom:22px;">
+      <div class="stat"><div class="stat-n" style="color:${s.color}">${done}</div><div class="stat-l">محاضرة أنجزت</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--muted)">${s.total-done}</div><div class="stat-l">متبقية</div></div>
+      <div class="stat"><div class="stat-n" style="color:${s.color}">${pct}%</div><div class="stat-l">نسبة الإنجاز</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--gold)">${wNeed}</div><div class="stat-l">أسبوع متبقي</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <div class="stitle" style="margin-bottom:0;">📋 المحاضرات (${done}/${s.total})</div>
+        <div style="display:flex;gap:7px;">
+          <button class="btn" onclick="markAll('${sub}',true)" style="padding:7px 13px;font-size:12px;color:${s.color};">✅ كل شيء</button>
+          <button class="btn btn-danger" onclick="markAll('${sub}',false)" style="padding:7px 13px;font-size:12px;">↺ مسح</button>
+        </div>
+      </div>
+      <div class="pb" style="height:9px;margin-bottom:14px;" id="sub-pb-${sub}">
+        <div class="pf" style="width:${pct}%;background:${s.color}" id="sub-pf-${sub}"></div>
+      </div>
+      <div class="lec-grid">${lecHtml}</div>
+    </div>
+
+    ${s.chapters.length?`
+    <div class="card" style="margin-bottom:20px;">
+      <div class="stitle">📚 الفصول / الوحدات</div>
+      <div class="g2">
+        ${s.chapters.map((ch,ci)=>{
+          const perChap=Math.floor(s.total/s.chapters.length);
+          const start=ci*perChap, end=ci===s.chapters.length-1?s.total:(ci+1)*perChap;
+          const chapDone=Array.from({length:end-start},(_,i)=>isLecDone(sub,start+i)).filter(Boolean).length;
+          const chapPct=Math.round(chapDone/(end-start)*100);
+          return `<div class="card-sm">
+            <div style="font-weight:800;font-size:13px;margin-bottom:8px;">${ch}</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">${start+1}–${end} • ${chapDone}/${end-start}</div>
+            <div class="pb"><div class="pf" style="width:${chapPct}%;background:${s.color}"></div></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`:''}
+
+    ${subAch.length?`
+    <div class="card">
+      <div class="stitle">🏆 إنجازات ${s.name}</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${subAch.map(a=>{
+          const ok=unlocked.includes(a.id);
+          return `<div class="ach ${ok?'open':'lock'}">
+            <div class="ach-ico">${a.icon}</div>
+            <div><div class="ach-nm">${a.name}</div><div class="ach-ds">${a.desc}</div></div>
+            <div class="ach-tag ${ok?'open':'lock'}">${ok?'مفتوح ✓':'مقفل 🔒'}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`:''}
+  `;
+}
+
+function clickLec(sub,i){
+  toggleLec(sub,i);
+  const s=SUBS[sub];
+  const on=isLecDone(sub,i);
+  const btn=document.getElementById(`lb-${sub}-${i}`);
+  if(btn){ btn.className=`lb ${on?'on '+s.cls:''}`; }
+  const done=getDone(sub), pct=Math.round(done/s.total*100);
+  const pf=document.getElementById(`sub-pf-${sub}`);
+  if(pf) pf.style.width=pct+'%';
+  // Update stat cards
+  const statNums=document.querySelectorAll('#sub-content .stat-n');
+  if(statNums[0]) statNums[0].textContent=done;
+  if(statNums[1]) statNums[1].textContent=s.total-done;
+  if(statNums[2]) statNums[2].textContent=pct+'%';
+  if(on) showToast(`${s.icon} محاضرة ${i+1} — ${s.name} ✅`);
+  else   showToast(`↩️ إلغاء محاضرة ${i+1} — ${s.name}`);
+}
+
+function markAll(sub,val){
+  updS(s=>{
+    if(!s.lec) s.lec={};
+    s.lec[sub]=Array.from({length:SUBS[sub].total},()=>val);
+  });
+  checkAch();
+  renderSub(sub);
+  showToast(val?`✅ تم تأشير كل ${SUBS[sub].name}`:`↺ تم مسح ${SUBS[sub].name}`);
+}
+
+// ══════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════
+let toastTm=null;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTm);
+  toastTm=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ══════════════════════════════════════════════════
+// CONFETTI
+// ══════════════════════════════════════════════════
+function confetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+  const particles=Array.from({length:100},()=>({
+    x:Math.random()*canvas.width, y:-20,
+    vx:(Math.random()-0.5)*5, vy:Math.random()*4+2,
+    color:`hsl(${Math.random()*360},80%,60%)`,
+    w:Math.random()*10+4, h:Math.random()*6+3,
+    rot:Math.random()*360, rv:(Math.random()-0.5)*6
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.rv; p.vy+=0.12;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    if(++frame<80) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+// ══════════════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════════════
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal-bg'))
+    document.getElementById('modal-bg').classList.remove('open');
+}
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+renderHome();
+checkAch();
+
+// Update ring on load
+setTimeout(()=>{
+  const tot=Object.values(SUBS).reduce((a,s)=>a+s.total,0);
+  const done=totalDone();
+  const pct=Math.round(done/tot*100);
+  const ring=document.getElementById('ring-circle');
+  if(ring) ring.style.strokeDashoffset=408-(408*pct/100);
+},200);
+</script>
+</body>
+</html>
