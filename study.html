@@ -35,11 +35,14 @@
   let _saveTimer = null;
   let _fbReady = false;
 
-  // ── حفظ في Firestore
+  // ── حفظ في Firestore (JSON string لتجنب مشاكل البيانات المعقدة)
   async function fbSave(data) {
     if (!_uid || !_fbReady) return;
     try {
-      await setDoc(doc(db, "users", _uid, "data", "main"), data);
+      await setDoc(doc(db, "users", _uid, "data", "main"), {
+        payload: JSON.stringify(data),
+        updatedAt: new Date().toISOString()
+      });
     } catch(e) {
       console.warn("Firestore save error:", e);
     }
@@ -49,7 +52,10 @@
   async function fbLoad(uid) {
     try {
       const snap = await getDoc(doc(db, "users", uid, "data", "main"));
-      return snap.exists() ? snap.data() : null;
+      if (!snap.exists()) return null;
+      const d = snap.data();
+      if (d.payload) return JSON.parse(d.payload);
+      return d;
     } catch(e) {
       console.warn("Firestore load error:", e);
       return null;
